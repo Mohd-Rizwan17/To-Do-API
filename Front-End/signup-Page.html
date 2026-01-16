@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Login</title>
+
+    <link
+      href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="signup-Page.css" />
+  </head>
+
+  <body>
+    <div class="scene">
+      <div class="orb one"></div>
+      <div class="orb two"></div>
+      <div class="orb three"></div>
+    </div>
+
+    <div class="container-signup" id="container">
+      <div class="form-box login">
+        <form class="login-box" id="loginForm">
+          <h1>Login</h1>
+
+          <div class="input-box">
+            <input type="text" name="username" placeholder="Username" />
+            <i class="bx bxs-user"></i>
+          </div>
+
+          <div class="input-box">
+            <input type="password" name="password" placeholder="Password" />
+            <i class="bx bxs-lock-alt"></i>
+          </div>
+
+          <button type="submit" class="btn">Login</button>
+        </form>
+
+        <div class="new-account">
+          <h6>
+            You Don't have an account ?
+            <a href="#" id="openRegister"> New Register</a>
+          </h6>
+        </div>
+      </div>
+
+      <div class="form-box register">
+        <form class="register-box" id="registerForm">
+          <h1>Register</h1>
+          <div class="input-box">
+            <input type="text" name="username" placeholder="Username" />
+            <i class="bx bxs-user"></i>
+          </div>
+
+          <div class="input-box">
+            <input type="email" name="email" placeholder="Email" />
+            <i class="bx bxs-envelope"></i>
+          </div>
+
+          <div class="input-box">
+            <input type="password" name="password" placeholder="Password" />
+            <i class="bx bxs-lock-alt"></i>
+          </div>
+
+          <button type="submit" class="btn">Register</button>
+        </form>
+        <div class="new-account">
+          <h6>
+            You have an already account ?
+            <a href="#" id="openLogin"> Login</a>
+          </h6>
+        </div>
+      </div>
+    </div>
+
+    <script src="signup-Page.js"></script>
+  </body>
+</html>

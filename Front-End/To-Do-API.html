@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Dashboard | To-Do API</title>
+
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css"
+    />
+
+    <link rel="stylesheet" href="To-DO-API.css" />
+  </head>
+
+  <body>
+    <!-- 🌌 3D SCENE -->
+    <div class="scene">
+      <div class="orb one"></div>
+      <div class="orb two"></div>
+      <div class="orb three"></div>
+    </div>
+
+    <div class="app">
+      <h2 class="header-txt">
+        <u>Welcome to To-Do API ➥</u>
+        <u>(Front-End + Back-End)</u>
+      </h2>
+
+      <input id="nameInput" placeholder="Name" />
+      <br />
+
+      <input id="ageInput" placeholder="Age" />
+      <br />
+
+      <button id="addBtn">Add User</button>
+
+      <hr />
+
+      <div id="userList"></div>
+    </div>
+    <div class="body">
+      <div class="clock">
+        <div class="time">
+          <span id="minutes">05</span>
+          <span class="colon">:</span>
+          <span id="seconds">00</span>
+        </div>
+      </div>
+      <div class="popuptimer" id="popuptimer">
+        <div class="popup-box-timer">
+          <h2 class="timerh2">⏰ Time Up!</h2>
+          <p>Your time has ended.</p>
+          <button id="timerOkBtn">OK</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- EDIT POPUP -->
+    <div class="popuptimer" id="editPopup">
+      <div class="popup-box-timer">
+        <h2>✏️ Edit User</h2>
+
+        <p><b>Old Name:</b> <span id="oldName"></span></p>
+        <p><b>Old Age:</b> <span id="oldAge"></span></p>
+
+        <input id="editNameInput" placeholder="New Name" />
+        <input id="editAgeInput" placeholder="New Age" />
+
+        <div style="margin-top: 10px">
+          <button id="saveEditBtn">Save</button>
+          <button id="cancelEditBtn">Cancel</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- DELETE CONFIRM POPUP -->
+    <div class="popuptimer" id="deletePopup">
+      <div class="popup-box-timer">
+        <h2>⚠️ Confirm Delete</h2>
+        <p>Are you sure you want to delete?</p>
+
+        <div style="margin-top: 12px">
+          <button id="deleteOkBtn">OK</button>
+          <button id="deleteCancelBtn">Cancel</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="btn-logout-box">
+      <button id="logoutBtn" type="button">
+        <i class="bi bi-box-arrow-right"></i> Logout
+      </button>
+    </div>
+
+    <script src="To-Do-API.js"></script>
+
+    <script>
+      /* ========== LOGOUT LOGIC ========== */
+      document.addEventListener("DOMContentLoaded", () => {
+        const logoutBtn = document.getElementById("logoutBtn");
+
+        if (logoutBtn) {
+          logoutBtn.addEventListener("click", (e) => {
+            e.preventDefault();
+
+            sessionStorage.removeItem("timerEndTime");
+
+            const popup = document.createElement("div");
+            popup.className = "popup-message";
+            popup.innerText = "🚪🏃‍♂️💨 Logged out successfully!";
+
+            document.body.appendChild(popup);
+            setTimeout(() => popup.classList.add("show"), 10);
+
+            setTimeout(() => {
+              popup.classList.remove("show");
+              setTimeout(() => popup.remove(), 300);
+            }, 1200);
+
+            setTimeout(() => {
+              window.location.href = "/logout";
+            }, 1300);
+          });
+        }
+        /* ===== TIMER CONFIG ===== */
+        const TIMER_DURATION = 60; // 1 minutes
+        const STORAGE_KEY = "timerEndTime";
+
+        const minutesEl = document.getElementById("minutes");
+        const secondsEl = document.getElementById("seconds");
+        const popup = document.getElementById("popuptimer");
+        const okBtn = document.getElementById("timerOkBtn");
+
+        let endTime = sessionStorage.getItem(STORAGE_KEY);
+
+        // first time page load
+        if (!endTime || Date.now() >= Number(endTime)) {
+          endTime = Date.now() + TIMER_DURATION * 1000;
+          sessionStorage.setItem(STORAGE_KEY, endTime);
+        } else {
+          endTime = Number(endTime);
+        }
+
+        function updateTimer() {
+          const now = Date.now();
+          const remaining = Math.floor((endTime - now) / 1000);
+
+          if (remaining <= 0) {
+            clearInterval(timer);
+            minutesEl.innerText = "00";
+            secondsEl.innerText = "00";
+            popup.style.display = "flex";
+            sessionStorage.removeItem(STORAGE_KEY);
+            return;
+          }
+
+          const mins = Math.floor(remaining / 60);
+          const secs = remaining % 60;
+
+          minutesEl.innerText = mins < 10 ? "0" + mins : mins;
+          secondsEl.innerText = secs < 10 ? "0" + secs : secs;
+        }
+
+        const timer = setInterval(updateTimer, 1000);
+        updateTimer();
+
+        okBtn.addEventListener("click", () => {
+          location.reload();
+        });
+      });
+    </script>
+  </body>
+</html>
